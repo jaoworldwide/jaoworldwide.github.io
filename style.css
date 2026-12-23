@@ -1,0 +1,140 @@
+@font-face {
+	font-family: "X11 Times";
+	src: url("fonts/timR14.woff") format("woff");
+	font-weight: normal;
+	font-style: normal;
+}
+
+@font-face{
+	font-family: "X11 Times";
+	src: url("fonts/timI14.woff") format("woff");
+	font-weight: normal;
+	font-style: italic;
+}
+
+@font-face{
+	font-family: "X11 Times";
+	src: url("fonts/timB14.woff") format("woff");
+	font-weight: bold;
+	font-style: normal;
+}
+
+@font-face{
+	font-family: "X11 Times 18";
+	src: url("fonts/timB18.woff") format("woff");
+	font-weight: bold;
+	font-style: normal;
+}
+
+@font-face { font-family: "X11 Times 24";
+	src: url("fonts/timB24.woff") format("woff");
+	font-weight: bold;
+	font-style: normal;
+}
+
+:root {
+	--bg: #ffffff;
+	--text: #000000;
+	--heading: #000000;
+	--link: #0000ff;
+	--hover-text: #0000ff;
+	--hover-bg: #ffffff;
+}
+
+body {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "X11 Times", "Times New Roman", serif;
+	font-size: 14px;
+	font-synthesis: none;
+	-webkit-font-smoothing: none;
+}
+
+header, footer {
+	flex-basis: 100%;
+}
+
+header {
+	padding: 0 8px;
+}
+
+header h1 span {
+	margin-left: 1em;
+	font-style: italic;
+}
+
+a, a:visited {
+	color: var(--link);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--hover-text);
+	background: var(--hover-bg);
+}
+
+#side-bar {
+	min-width: 16em;
+	padding: 1rem;
+}
+
+#side-bar ul {
+	list-style: none;
+	padding: 0;
+}
+
+#about {
+	max-width: 65ch;
+}
+
+#player{
+	margin-left: 4ch;
+}
+
+.cmd {
+	margin: 1.5em 0 0.25em;
+	color: var(--link);
+}
+
+.cmd::before {
+	content: "[jao@thinkpad:~]$ ";
+}
+
+.out {
+	margin: 0 0 0 3ch;
+}
+
+article {
+	flex: 1 1 60%;
+	max-width: 60rem;
+	padding: 1rem;
+	line-height: 18px;
+}
+
+h1, h2, h3, .sideBarTitle {
+	color: var(--heading);
+}
+
+footer {
+	margin-top: 2rem;
+	padding: 1rem 8px;
+	text-align: center;
+}
+
+h1 {
+	font-family: "X11 Times 24", serif;
+	font-size: 24px;
+}
+
+h2, h3 {
+	font-family: "X11 Times 18", serif;
+	font-size: 18px;
+}
+
+header h1 span {
+	font-family: "X11 Times", serif; 
+	font-size: 14px; font-weight: normal;
+}
