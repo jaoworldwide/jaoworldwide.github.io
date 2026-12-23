@@ -1,18 +1,3 @@
-const BIRTHDAY = {
-	year: 2012,
-	MONTH: 1,
-	day: 19
-};
-const TODAY = new Date();
-const MONTH = TODAY.getMonth() + 1;
-let age = TODAY.getFullYear() - BIRTHDAY.year;
-
-if (MONTH < BIRTHDAY.MONTH || (MONTH === BIRTHDAY.MONTH && TODAY.getDate() < BIRTHDAY.day)) {
-	age--;
-}
-
-document.getElementById("age").textContent = age;
-
 async function ReadLines(path) {
 	const response = await fetch(path,{
 		cache: "no-cache"
@@ -27,11 +12,32 @@ async function ReadLines(path) {
 }
 
 ReadLines("motd.txt").then(lines => {
-	if (!lines.length) {
+	const messages = [...new Set(lines.map(l => l.trim()).filter(Boolean))];
+	if(!messages.length){
 		return;
 	}
 
-	document.getElementById("motd").textContent = lines[Math.floor(Math.random() * lines.length)];
+	const el = document.getElementById("motd");
+	let bag = [];
+	let last = el.textContent;
+
+	function nextMessage() {
+		if(!bag.length){
+			bag = [...messages];
+		}
+		
+		let i = Math.floor(Math.random() * bag.length);
+		
+		if(bag[i] === last){
+			i = (i + 1) % bag.length;
+		}
+		
+		last = bag.splice(i, 1)[0];
+		el.textContent = last;
+	}
+
+	nextMessage();
+	el.addEventListener("animationiteration", nextMessage);
 });
 
 const SONGS = `
@@ -85,7 +91,9 @@ function onYouTubeIframeAPIReady() {
 
 PLAY_BUTTON.addEventListener("click", event => {
 	event.preventDefault();
-	if (!ready) return;
+	if(!ready){
+		return;
+	}
 	if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
 	else player.playVideo();
 });
@@ -94,3 +102,41 @@ document.getElementById("next").addEventListener("click", event => {
 	event.preventDefault();
 	PlayNext();
 });
+
+function AddImage(gallery, src) {
+	const name = src.split("/").pop();
+	const figure = document.createElement("figure");
+	const link = document.createElement("a");
+	const img = document.createElement("img");
+	const figcaption = document.createElement("figcaption");
+
+	link.href = src;
+	img.loading = "lazy";
+	img.src = src;
+	img.alt = name;
+	figcaption.textContent = name;
+
+	link.append(img);
+	figure.append(link, figcaption);
+	document.getElementById(gallery).append(figure);
+}
+
+ReadLines("gallery.txt").then(paths => {
+	paths.forEach(src => AddImage(src.split("/")[1], src));
+});
+
+const PAGES = document.querySelectorAll("article > section");
+
+function ShowPage() {
+	const hash = location.hash.slice(1);
+	
+	if(hash === "contact"){
+		return;
+	}
+	
+	const name = [...PAGES].some(page => page.id === hash) ? hash : "about";
+	PAGES.forEach(page => page.hidden = page.id !== name);
+}
+
+window.addEventListener("hashchange", ShowPage);
+ShowPage();

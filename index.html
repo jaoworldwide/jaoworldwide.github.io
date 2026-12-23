@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!--why are you here?-->
 <html lang="en">
 <head>
 	<meta charset="utf-8">
@@ -9,15 +10,11 @@
 </head>
 <body>
 	<header>
-		<nav>
+		<nav id="contact">
 			| <a href="https://github.com/jaoworldwide">GitHub</a> |
 			<a href="https://gamebanana.com/members/3011211">GameBanana</a> |
 			<a href="https://www.deviantart.com/jaoworldwide">deviantART</a> |
-			
-			<span id="player">[ <a href="#" id="play">play</a> | <a href="#" id="next">next</a> ]</span>
 		</nav>
-		<br>
-		<marquee>now playing: <span id="track">nothing yet</span></marquee>
 		<h1><a href="index.html">jaoworldwide <span>the personal website of the world.™</span></a></h1>
 	</header>
 
@@ -26,8 +23,12 @@
 		<ul>
 			<li><a href="#about">› about/</a></li>
 			<li><a href="#projects">› projects/</a></li>
-			<li><a href="#contact">› contact/</a></li>
+			<li><a href="#gallery">› gallery/</a></li>
 			<br>
+			<marquee>now playing: <span id="track">nothing yet</span></marquee>
+			<br>
+			[ <a href="#" id="play">play</a> | <a href="#" id="next">next</a> ]
+			<br><br>
 			<div id="yt"></div>
 		</ul>
 	</nav>
@@ -37,7 +38,7 @@
 			<h3>about</h3>
 			<p class="cmd">whoami</p>
 			<p class="out">
-				hello, my name is jaoworldwide <i>(or just jao)</i>. i am <span id="age">??</span> years old
+				hello, my name is jaoworldwide <i>(or just jao)</i>. i like making things,
 				and i'm a c and c# developer, recreational mathematician, musician and artist/graphic designer.
 			</p>
 			
@@ -67,24 +68,51 @@
 					<li>dérive <i>(cool name; i used it for a bit just to try a KISS-like distro; it's like the psp: it has no games. 8/10, might come back when it gets a full 1.0 release)</i></li>
 				</ul>
 			</div>
+			
+			<p class="cmd">ls Games/</p>
+			<dih></dih>
 		</section>
 		
-		<h3 id="projects">projects</h3>
-		<ul>
-			<li><a href="https://github.com/jaoworldwide/fe">fe</a>: fe (or file editor) is a simple vi like text editor.</li>
-			<li><a href="https://github.com/jaoworldwide/cowfetch">cowfetch</a>: a simple system info fetcher based on cowsay.</li>
-			
-			<h3>my baldi mods</h3>
+		<section id="projects">
+			<h3>projects</h3>
 			<ul>
-				<li><a href="https://gamebanana.com/mods/615642">Miss Wozniak's Schoolhouse</a></li>
-				<li><a href="https://gamebanana.com/mods/611158">The Mall of 1971</a></li>
-				<li><a href="https://gamebanana.com/mods/632299">Komenako's Awesome Substitution</a></li>
-				<li><a href="https://gamebanana.com/mods/601521">Springee's FUN Mathematical School</a></li>
+				<li><a href="https://github.com/jaoworldwide/fe">fe</a>: fe (or file editor) is a simple vi like text editor.</li>
+				<li><a href="https://github.com/jaoworldwide/cowfetch">cowfetch</a>: a simple system info fetcher based on cowsay.</li>
+				
+				<h3>my baldi mods</h3>
+				<ul>
+					<li><a href="https://gamebanana.com/mods/615642">Miss Wozniak's Schoolhouse</a></li>
+					<li><a href="https://gamebanana.com/mods/611158">The Mall of 1971</a></li>
+					<li><a href="https://gamebanana.com/mods/632299">Komenako's Awesome Substitution</a></li>
+					<li><a href="https://gamebanana.com/mods/601521">Springee's FUN Mathematical School</a></li>
+				</ul>
 			</ul>
-		</ul>
+		</section>
+
+		<section id="gallery">
+			<h3>gallery</h3>
+			<p class="cmd">ls pictures/</p>
+			<div class="gallery" id="pictures"></div>
+
+			<p class="cmd">ls drawings/</p>
+			<div class="gallery" id="drawings"></div>
+		</section>
 	</article>
 
-	<footer><marquee id="motd">welcome!</marquee></footer>
+	<footer>
+		<div class="marquee"><span id="motd">welcome!</span></div>
+		<div class="buttons">
+			<a href="https://www.debian.org/"><img src="pins/powered-by-debian.gif" alt="powered by Debian" width="88" height="31"></a>
+			<a href="https://www.vim.org/"><img src="pins/vim.gif" alt="Vim" width="88" height="31"></a>
+			<a href="https://www.firefox.com/"><img src="pins/firefoxnow.gif" alt="Firefox now" width="88" height="31"></a>
+			<a href="https://www.povray.org/"><img src="pins/povnow.gif" alt="POV-Ray now" width="88" height="31"></a>
+			<a href="https://www.tucows.com/"><img src="pins/2cows.gif" alt="Tucows" width="88" height="31"></a>
+			<a href="https://en.wikipedia.org/wiki/Che_Guevara"><img src="pins/686-1.gif" alt="686" width="88" height="31"></a>
+			<a href="https://www.ebay.com/"><img src="pins/Ebay.gif" alt="eBay" width="88" height="31"></a>
+			<a href="https://www.evangelion.co.jp/"><img src="pins/evangelion.gif" alt="Evangelion" width="88" height="31"></a>
+			<a href="https://quakewiki.org/wiki/ThreeWave_CTF"><img src="pins/quake_ctf_now30.gif" alt="Quake CTF now" width="88" height="31"></a>
+		</div>
+	</footer>
 	<script src="script.js"></script>
 	<script src="https://www.youtube.com/iframe_api"></script>
 </body>
