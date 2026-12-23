@@ -107,6 +107,8 @@ a:hover {
 	margin: 0 0 0 3ch;
 }
 
+#yt { border: 3px outset #c0c0c0; }
+
 article {
 	flex: 1 1 60%;
 	max-width: 60rem;

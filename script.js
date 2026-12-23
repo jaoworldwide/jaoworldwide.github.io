@@ -34,92 +34,62 @@ ReadLines("motd.txt").then(lines => {
 	document.getElementById("motd").textContent = lines[Math.floor(Math.random() * lines.length)];
 });
 
-const MUSIC_API = "https://api.github.com/repos/jaoworldwide/jaoworldwide.github.io/contents/music";
-const AUDIO = document.getElementById("audio");
+const SONGS = `
+QJuQYcKqSYk pSVbF6DGH9U G223WQ6vSII NruQh0QDTTM czYx6MMrBaM NrVqLGQlieA KEfYI_jvk4s
+SbROFJzWNpc yWSfBM8c2QE 8INsFwQV6tc QtomFGE6tq0 gSYwlvVCjLg BlaWhtHmUw4 cOouM9dz0F4
+NEdk9hHOLI0 9WRcTdl9Y9g WydjiuoeA6k 3IktO5czpVY TADxdahPBUA WRzGQ2fnJSU x7u-aajgBj4
+SA0-V9FJKno nlF4Nx30njc fJ4IRRoUDy0 0BRJlBUpDi8 73u6V_4iTwY V3qUoiwr5kQ _k1lnWjfr_E
+yYfzC8cY4j8 6PYiDUeEsDA vF0E_16GOO8 EFP8cSvNRHQ soPZaf1PdBs V_2_CN_MCvc wmTOTgsl4vA
+invtIKKl2Hw KHkG15UXXew JQl-xfER3RU
+`.trim().split(/\s+/);
+
 const TRACK = document.getElementById("track");
 const PLAY_BUTTON = document.getElementById("play");
-let tracks = [];
+let player;
+let ready = false;
 let current = "";
+current = RandomSong();
 
-async function ListTracks(){
-	const local = location.hostname === "localhost";
-	const response = await fetch(local ? "music/" : MUSIC_API, { cache: "no-cache" });
-	if (!response.ok) {
-		return [];
-	}
-
-	let names;
-	if(local){
-		const page = new DOMParser().parseFromString(await response.text(), "text/html");
-		names = [...page.querySelectorAll("a")].map(a => decodeURIComponent(a.getAttribute("href")));
-	}
-	else{
-		names = (await response.json()).map(file => file.name);
-	}
-
-	return names.filter(name => name.toLowerCase().endsWith(".mp3"));
-}
-
-function ShowTrackName(name, path) {
-	TRACK.textContent = name.replace(/\.mp3$/i, "");
-
-	if (!window.jsmediatags) {
-		return;
-	}
-
-	window.jsmediatags.read(new URL(path, location.href).href, {
-		onSuccess: result => {
-			const { artist, title } = result.tags;
-			if (name === current && title) {
-				TRACK.textContent = artist ? artist + " - " + title : title;
-			}
-		},
-		onError: error => console.log("could not read tags:", error.info)
-	});
-}
-
-function PickTrack() {
-	const OTHERS = tracks.filter(name => name !== current);
-	const POOL = OTHERS.length ? OTHERS : tracks;
-	current = POOL[Math.floor(Math.random() * POOL.length)];
-
-	const path = "music/" + encodeURIComponent(current);
-	AUDIO.src = path;
-	ShowTrackName(current, path);
+function RandomSong() {
+	const others = SONGS.filter(id => id !== current);
+	return others[Math.floor(Math.random() * others.length)];
 }
 
 function PlayNext() {
-	if (!tracks.length) {
-		return;
-	}
-
-	PickTrack();
-	AUDIO.play();
+	if (!ready) return;
+	current = RandomSong();
+	player.loadVideoById(current);
 }
 
-ListTracks().then(names => {
-	tracks = names;
-	if (tracks.length) PickTrack();
-});
+function onYouTubeIframeAPIReady() {
+	player = new YT.Player("yt", {
+		width: 200,
+		height: 200,
+		videoId: current,
+		events: {
+			onReady: () => {
+				ready = true;
+				TRACK.textContent = player.getVideoData().title;
+			},
+			onStateChange: event => {
+				TRACK.textContent = player.getVideoData().title;
+				PLAY_BUTTON.textContent = event.data === YT.PlayerState.PLAYING ? "pause" : "play";
+				if (event.data === YT.PlayerState.ENDED) PlayNext();
+			},
+			onError: event => {
+				TRACK.textContent = "player error " + event.data;
+			}
+		}
+	});
+}
 
 PLAY_BUTTON.addEventListener("click", event => {
 	event.preventDefault();
-
-	if (!current) {
-		return;
-	}
-
-	if (AUDIO.paused) {
-		AUDIO.play();
-	}
-	else {
-		AUDIO.pause();
-	}
+	if (!ready) return;
+	if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+	else player.playVideo();
 });
 
-AUDIO.addEventListener("play", () => PLAY_BUTTON.textContent = "pause");
-AUDIO.addEventListener("pause", () => PLAY_BUTTON.textContent = "play");
-AUDIO.addEventListener("ended", PlayNext);
 document.getElementById("next").addEventListener("click", event => {
 	event.preventDefault();
 	PlayNext();
