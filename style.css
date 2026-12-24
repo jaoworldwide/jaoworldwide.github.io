@@ -32,6 +32,12 @@
 	font-style: normal;
 }
 
+@keyframes scroll {
+	to {
+		transform: translateX(-100%);
+	}
+}
+
 :root {
 	--bg: #ffffff;
 	--text: #000000;
@@ -66,6 +72,31 @@ header h1 span {
 	font-style: italic;
 }
 
+h1, h2, h3, .sideBarTitle {
+	color: var(--heading);
+}
+
+h1 {
+	font-family: "X11 Times 24", serif;
+	font-size: 24px;
+}
+
+h2, h3 {
+	font-family: "X11 Times 18", serif;
+	font-size: 18px;
+}
+
+header h1 span {
+	font-family: "X11 Times", serif; 
+	font-size: 14px; font-weight: normal;
+}
+
+footer {
+	margin-top: 2rem;
+	padding: 1rem 8px;
+	text-align: center;
+}
+
 a, a:visited {
 	color: var(--link);
 	text-decoration: none;
@@ -90,19 +121,39 @@ a:hover {
 	max-width: 65ch;
 }
 
-#motd {
-	display: inline-block;
-	padding-left: 100%;
-	animation: scroll 10s linear infinite;
+#side-bar .marquee {
+	max-width: 200px;
 }
 
-@keyframes scroll {
-	to { transform: translateX(-100%); }
+#side-bar {
+	display: flex;
+	flex-direction: column;
+}
+
+#side-image {
+	position: relative;
+	height: 300px;
+	margin-top: 16rem;
+	/*margin-right: 2rem;*/
+}
+
+#side-image img {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	object-fit: fill;
+	cursor: pointer;
 }
 
 .marquee {
 	overflow: hidden;
 	white-space: nowrap;
+}
+
+.marquee > span {
+	display: inline-block;
+	padding-left: 100%;
+	animation: scroll 10s linear infinite;
 }
 
 .cmd {
@@ -136,31 +187,6 @@ article {
 	max-width: 60rem;
 	padding: 1rem;
 	line-height: 18px;
-}
-
-h1, h2, h3, .sideBarTitle {
-	color: var(--heading);
-}
-
-footer {
-	margin-top: 2rem;
-	padding: 1rem 8px;
-	text-align: center;
-}
-
-h1 {
-	font-family: "X11 Times 24", serif;
-	font-size: 24px;
-}
-
-h2, h3 {
-	font-family: "X11 Times 18", serif;
-	font-size: 18px;
-}
-
-header h1 span {
-	font-family: "X11 Times", serif; 
-	font-size: 14px; font-weight: normal;
 }
 
 .gallery {

@@ -1,3 +1,41 @@
+const BIRTHDAY = {
+	year: 2012,
+	MONTH: 1,
+	day: 19
+};
+
+const TODAY = new Date();
+const MONTH = TODAY.getMonth() + 1;
+let age = TODAY.getFullYear() - BIRTHDAY.year;
+ 
+if (MONTH < BIRTHDAY.MONTH || (MONTH === BIRTHDAY.MONTH && TODAY.getDate() < BIRTHDAY.day)) {
+	age--;
+}
+ 
+document.getElementById("age").textContent = age;
+
+ReadLines("side.txt").then(paths => {
+	const img = document.querySelector("#side-image img");
+	let bag = [];
+	let current = "";
+
+	function nextImage() {
+		if(!bag.length){
+			bag = paths.filter(src => src !== current);
+		}
+		if(!bag.length){
+			return;
+		}
+
+		current = bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+		img.src = current;
+		img.alt = current.split("/").pop();
+	}
+
+	nextImage();
+	img.addEventListener("click", nextImage);
+});
+
 async function ReadLines(path) {
 	const response = await fetch(path,{
 		cache: "no-cache"

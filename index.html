@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!--why are you here?-->
+<!--todo: add clickable patchouli fumo on the footer of sideBarTitle-->
 <html lang="en">
 <head>
 	<meta charset="utf-8">
@@ -24,13 +25,15 @@
 			<li><a href="#about">› about/</a></li>
 			<li><a href="#projects">› projects/</a></li>
 			<li><a href="#gallery">› gallery/</a></li>
-			<br>
-			<marquee>now playing: <span id="track">nothing yet</span></marquee>
+		</ul>
+		<div>
+			<div class="marquee"><span>now playing: <span id="track">nothing yet</span></span></div>
 			<br>
 			[ <a href="#" id="play">play</a> | <a href="#" id="next">next</a> ]
 			<br><br>
 			<div id="yt"></div>
-		</ul>
+		</div>
+		<div id="side-image"><img alt=""></div>
 	</nav>
 
 	<article>
@@ -38,8 +41,8 @@
 			<h3>about</h3>
 			<p class="cmd">whoami</p>
 			<p class="out">
-				hello, my name is jaoworldwide <i>(or just jao)</i>. i like making things,
-				and i'm a c and c# developer, recreational mathematician, musician and artist/graphic designer.
+				hello, my name is jaoworldwide <i>(or just jao)</i>. i am <span id="age">??</span> years old,
+				i'm a c and c# developer, recreational mathematician, musician and artist/graphic designer.
 			</p>
 			
 			<p class="cmd">cat .bash_history | tail -n 20</p>
@@ -70,7 +73,26 @@
 			</div>
 			
 			<p class="cmd">ls Games/</p>
-			<dih></dih>
+			<div class="out">
+				a list of games i like:
+				<ul>
+					<li><a href="https://en.touhouwiki.net/wiki/Embodiment_of_Scarlet_Devil">Touhou 6: Embodiment of Scarlet Devil</a></li>
+					<li><a href="https://en.touhouwiki.net/wiki/Perfect_Cherry_Blossom">Touhou 7: Perfect Cherry Blossom</a></li>
+					<br>
+					<li><a href="https://store.steampowered.com/app/3191050">BRAZILIAN DRUG DEALER 3</a></li>
+					<li><a href="https://store.steampowered.com/app/2280">DOOM</a></li>
+					<li><a href="https://store.steampowered.com/app/2310">Quake</a></li>
+					<li><a href="https://store.steampowered.com/app/70">Half-Life</a></li>
+					<li><a href="https://store.steampowered.com/app/220">Half-Life 2</a></li>
+					<li><a href="https://store.steampowered.com/app/400">Portal</a></li>
+					<br>
+					<li><a href="https://store.steampowered.com/app/1973530">Limbus Company</a></li>
+					<li><a href="https://store.steampowered.com/app/568220">Lobotomy Corporation</a></li>
+					<br>
+					<li><a href="https://store.steampowered.com/app/960090">Bloons TD 6</a></li>
+					<li><a href="https://lichess.org">Chess</a></li>
+				</ul>
+			</div>
 		</section>
 		
 		<section id="projects">
@@ -107,8 +129,9 @@
 			<a href="https://www.firefox.com/"><img src="pins/firefoxnow.gif" alt="Firefox now" width="88" height="31"></a>
 			<a href="https://www.povray.org/"><img src="pins/povnow.gif" alt="POV-Ray now" width="88" height="31"></a>
 			<a href="https://www.tucows.com/"><img src="pins/2cows.gif" alt="Tucows" width="88" height="31"></a>
-			<a href="https://en.wikipedia.org/wiki/Che_Guevara"><img src="pins/686-1.gif" alt="686" width="88" height="31"></a>
+			<a href="https://donate.wikimedia.org/"><img src="pins/wikipedia.png" alt="Wikipedia" width="88" height="31"></a>
 			<a href="https://www.ebay.com/"><img src="pins/Ebay.gif" alt="eBay" width="88" height="31"></a>
+			<a href="https://en.touhouwiki.net/wiki/Touhou_Wiki"><img src="pins/touhou.png" alt="Touhou" width="88" height="31"></a>
 			<a href="https://www.evangelion.co.jp/"><img src="pins/evangelion.gif" alt="Evangelion" width="88" height="31"></a>
 			<a href="https://quakewiki.org/wiki/ThreeWave_CTF"><img src="pins/quake_ctf_now30.gif" alt="Quake CTF now" width="88" height="31"></a>
 		</div>
