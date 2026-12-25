@@ -1,25 +1,27 @@
 <!DOCTYPE html>
 <!--why are you here?-->
-<!--todo: add clickable patchouli fumo on the footer of sideBarTitle-->
 <html lang="en">
 <head>
 	<meta charset="utf-8">
+	
 	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="strict-origin-when-cross-origin">
+	
+	<meta name="description" content="the personal website of the world.™">
 	<title>adapt or die.</title>
 	<link rel="stylesheet" href="style.css">
-	<meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
 	<header>
-		<nav id="contact">
+		<nav id="contact" aria-label="contact links">
 			| <a href="https://github.com/jaoworldwide">GitHub</a> |
 			<a href="https://gamebanana.com/members/3011211">GameBanana</a> |
 			<a href="https://www.deviantart.com/jaoworldwide">deviantART</a> |
 		</nav>
-		<h1><a href="index.html">jaoworldwide <span>the personal website of the world.™</span></a></h1>
+		<h1><a href="index.html">jaoworldwide<span>the personal website of the world.™</span></a></h1>
 	</header>
 
-	<nav id="side-bar">
+	<nav id="side-bar" aria-label="pages and music">
 		<p class="sideBarTitle">pages:</p>
 		<ul>
 			<li><a href="#about">› about/</a></li>
@@ -28,9 +30,7 @@
 		</ul>
 		<div>
 			<div class="marquee"><span>now playing: <span id="track">nothing yet</span></span></div>
-			<br>
-			[ <a href="#" id="play">play</a> | <a href="#" id="next">next</a> ]
-			<br><br>
+			<p>[ <a href="#" id="play">play</a> | <a href="#" id="next">next</a> ]</p>
 			<div id="yt"></div>
 		</div>
 		<div id="side-image"><img alt=""></div>
@@ -38,7 +38,7 @@
 
 	<article>
 		<section id="about">
-			<h3>about</h3>
+			<h2>about</h2>
 			<p class="cmd">whoami</p>
 			<p class="out">
 				hello, my name is jaoworldwide <i>(or just jao)</i>. i am <span id="age">??</span> years old,
@@ -50,11 +50,13 @@
 				i started programming in c at a young age <i>(eight to be exact)</i> and i loved the
 				simplicity of the language. then at the age of eleven i started to mod my
 				favorite game at the time, that game being DOOM.
-				<br><br>
+			</p>
+			<p class="out">
 				DOOM was <i>(and still is)</i> one of the pillars of my programming
 				knowledge and how my programs function and look. Quake was
-				another game i loved, and i learnt from it's code.
-				<br><br>
+				another game i loved, and i learnt from its code.
+			</p>
+			<p class="out">
 				i also started to play around with unity a few years ago; it's quite a fun experience!
 			</p>
 			
@@ -78,17 +80,20 @@
 				<ul>
 					<li><a href="https://en.touhouwiki.net/wiki/Embodiment_of_Scarlet_Devil">Touhou 6: Embodiment of Scarlet Devil</a></li>
 					<li><a href="https://en.touhouwiki.net/wiki/Perfect_Cherry_Blossom">Touhou 7: Perfect Cherry Blossom</a></li>
-					<br>
+				</ul>
+				<ul>
 					<li><a href="https://store.steampowered.com/app/3191050">BRAZILIAN DRUG DEALER 3</a></li>
 					<li><a href="https://store.steampowered.com/app/2280">DOOM</a></li>
 					<li><a href="https://store.steampowered.com/app/2310">Quake</a></li>
 					<li><a href="https://store.steampowered.com/app/70">Half-Life</a></li>
 					<li><a href="https://store.steampowered.com/app/220">Half-Life 2</a></li>
 					<li><a href="https://store.steampowered.com/app/400">Portal</a></li>
-					<br>
+				</ul>
+				<ul>
 					<li><a href="https://store.steampowered.com/app/1973530">Limbus Company</a></li>
 					<li><a href="https://store.steampowered.com/app/568220">Lobotomy Corporation</a></li>
-					<br>
+				</ul>
+				<ul>
 					<li><a href="https://store.steampowered.com/app/960090">Bloons TD 6</a></li>
 					<li><a href="https://lichess.org">Chess</a></li>
 				</ul>
@@ -96,23 +101,31 @@
 		</section>
 		
 		<section id="projects">
-			<h3>projects</h3>
+			<h2>projects</h2>
 			<ul>
 				<li><a href="https://github.com/jaoworldwide/fe">fe</a>: fe (or file editor) is a simple vi like text editor.</li>
 				<li><a href="https://github.com/jaoworldwide/cowfetch">cowfetch</a>: a simple system info fetcher based on cowsay.</li>
 				
-				<h3>my baldi mods</h3>
-				<ul>
-					<li><a href="https://gamebanana.com/mods/615642">Miss Wozniak's Schoolhouse</a></li>
-					<li><a href="https://gamebanana.com/mods/611158">The Mall of 1971</a></li>
-					<li><a href="https://gamebanana.com/mods/632299">Komenako's Awesome Substitution</a></li>
-					<li><a href="https://gamebanana.com/mods/601521">Springee's FUN Mathematical School</a></li>
-				</ul>
+			</ul>
+			
+			<h3>my baldi mods</h3>
+			<ul>
+				<li><a href="https://gamebanana.com/mods/615642">Miss Wozniak's Schoolhouse</a></li>
+				<li><a href="https://gamebanana.com/mods/611158">The Mall of 1971</a></li>
+				<li><a href="https://gamebanana.com/mods/632299">Komenako's Awesome Substitution</a></li>
+				<li><a href="https://gamebanana.com/mods/601521">Springee's FUN Mathematical School</a></li>
+			</ul>
+			
+			<h3>upcoming projects</h3>
+			<ul>
+				<li>nekoinit: very simple and memory efficient init system made to be the perfect replacement for systemd/sysvinit.</li>
+				<li>trUNIX: a BSD fork with a focus on the UNIX philosophy and a minimal system.</li>
+				<li>sky: a low level programming language with the ability of interoperation with other low level languages.</li>
 			</ul>
 		</section>
 
 		<section id="gallery">
-			<h3>gallery</h3>
+			<h2>gallery</h2>
 			<p class="cmd">ls pictures/</p>
 			<div class="gallery" id="pictures"></div>
 
@@ -133,7 +146,7 @@
 			<a href="https://www.ebay.com/"><img src="pins/Ebay.gif" alt="eBay" width="88" height="31"></a>
 			<a href="https://en.touhouwiki.net/wiki/Touhou_Wiki"><img src="pins/touhou.png" alt="Touhou" width="88" height="31"></a>
 			<a href="https://www.evangelion.co.jp/"><img src="pins/evangelion.gif" alt="Evangelion" width="88" height="31"></a>
-			<a href="https://quakewiki.org/wiki/ThreeWave_CTF"><img src="pins/quake_ctf_now30.gif" alt="Quake CTF now" width="88" height="31"></a>
+			<a href="https://servers.quakeone.com/"><img src="pins/quake_ctf_now30.gif" alt="Quake CTF now" width="88" height="31"></a>
 		</div>
 	</footer>
 	<script src="script.js"></script>

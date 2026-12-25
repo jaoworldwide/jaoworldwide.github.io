@@ -3,6 +3,7 @@ images/barf.png
 images/boardsofcanada.png
 images/chatebk.png
 images/cirno.png
+images/license.png
 images/cstouhou.png
 images/db6b02297389a7e1745df15781d435fc.png
 images/defensesystem.png
